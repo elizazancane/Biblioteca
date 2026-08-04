@@ -1,0 +1,185 @@
+:root {
+    --purple-dark:   #1C026C;
+    --purple-main:   #AA0DFF;
+    --purple-light:  #C546FF;
+    --purple-pale:   #EFECFF;
+    --purple-border: #DED9FF;
+}
+
+/* ── Base ── */
+body {
+    background-color: var(--purple-pale);
+    font-family: 'Verdana', sans-serif;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background-color: var(--purple-main) !important;
+    box-shadow: 0 2px 8px rgba(28, 2, 108, 0.2);
+}
+.navbar-brand { font-weight: 700; letter-spacing: .5px; }
+.navbar .nav-link { color: rgba(255,255,255,.85) !important; font-weight: 500; }
+.navbar .nav-link:hover { color: #fff !important; }
+
+/* ── Card ── */
+.card {
+    border: none !important;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(170, 13, 255, 0.08);
+}
+
+/* ── Table ── */
+.table thead th {
+    background-color: var(--purple-main);
+    color: #fff;
+    border-color: var(--purple-dark);
+    font-weight: 600;
+    letter-spacing: .3px;
+    text-align: center; /* Centraliza o texto do cabeçalho */
+    vertical-align: middle; /* Garante alinhamento vertical caso a linha seja alta */
+}
+.table tbody td {
+    text-align: center; /* Centraliza o texto das células de dados */
+    vertical-align: middle; /* Centraliza verticalmente o conteúdo de cada célula */
+}
+.table-hover tbody tr:hover { background-color: #E5E0FF; }
+.table { border-radius: 10px; overflow: hidden; }
+.table-responsive { border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+
+/* ── CONTADOR DE ID AUTOMÁTICO (Adicionado aqui) ── */
+/* 1. Cria a contagem quando o corpo da tabela inicia */
+.table tbody {
+    counter-reset: sequencia-id;
+}
+
+/* 2. Soma +1 a cada linha que aparece na tela */
+.table tbody tr {
+    counter-increment: sequencia-id;
+}
+
+/* 3. Esconde o ID original do banco (diminuindo a fonte para 0) */
+.table tbody tr td:first-child {
+    font-size: 0; 
+}
+
+/* 4. Injeta o número sequencial corrigido com o tamanho de fonte normal */
+.table tbody tr td:first-child::before {
+    content: counter(sequencia-id); 
+    font-size: 1rem; 
+}
+
+/* ── Botões ── */
+
+/* Primário — Salvar / Entrar / Confirmar */
+.btn-primary {
+    background: linear-gradient(135deg, var(--purple-light), var(--purple-main));
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    box-shadow: 0 3px 8px rgba(170, 13, 255, 0.3);
+    transition: filter .2s, transform .1s;
+}
+.btn-primary:hover  { filter: brightness(1.1); transform: translateY(-1px); background-color: var(--purple-main); border-color: var(--purple-main); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:focus  { box-shadow: 0 0 0 .25rem rgba(170, 13, 255, 0.4); }
+
+/* Sucesso — + Novo */
+.btn-success {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(28, 2, 108, 0.3);
+    transition: filter .2s, transform .1s;
+}
+.btn-success:hover  { filter: brightness(1.2); transform: translateY(-1px); background-color: var(--purple-dark); border-color: var(--purple-dark); }
+.btn-success:focus  { box-shadow: 0 0 0 .25rem rgba(28, 2, 108, 0.4); }
+
+/* Secundário — Cancelar */
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid #b3b3b3;
+    color: #555;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all .2s;
+}
+.btn-secondary:hover { background-color: #eee; border-color: #888; color: #333; }
+
+/* Aviso — Editar */
+.btn-warning {
+    background-color: #ff9f43;
+    border-color: #ff9f43;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(255, 159, 67, 0.3);
+    transition: filter .2s, transform .1s;
+}
+.btn-warning:hover  { filter: brightness(1.1); transform: translateY(-1px); color: #fff; }
+.btn-warning:focus  { box-shadow: 0 0 0 .25rem rgba(255, 159, 67, 0.4); }
+
+/* Perigo — Excluir */
+.btn-danger {
+    background-color: transparent;
+    border: 2px solid #dc3545; /* Vermelho padrão do Bootstrap */
+    color: #dc3545;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all .2s;
+}
+.btn-danger:hover { 
+    background-color: #dc3545; 
+    color: #fff; 
+    transform: translateY(-1px); 
+}
+.btn-danger:focus { 
+    box-shadow: 0 0 0 .25rem rgba(220, 53, 69, 0.4); /* Sombra de foco em vermelho */
+}
+/* Devolver */
+.btn-devolver {
+    background-color: #1C026C; /* Navy profundo */
+    border: none; /* Removida a borda ciano antiga para combinar com o visual moderno dos outros botões */
+    color: #EFECFF; /* Escrita no tom de Lavender */
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color .2s, transform .1s;
+}
+.btn-devolver:hover { 
+    background-color: #2B04A3; /* Tom de roxo escuro ligeiramente mais claro */
+    color: #EFECFF; 
+    transform: translateY(-1px); 
+}
+.btn-devolver:active { 
+    transform: translateY(0); 
+}
+.btn-devolver:focus { 
+    box-shadow: 0 0 0 .25rem rgba(28, 2, 108, 0.4); 
+}
+
+/* ── Formulários ── */
+.form-control:focus, .form-select:focus {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 .2rem rgba(197, 70, 255, 0.25);
+}
+.form-label { font-weight: 600; color: #444; }
+
+/* ── Alerts ── */
+.alert-success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; border-radius: 8px; }
+.alert-danger  { background-color: var(--purple-pale); border-color: var(--purple-border); color: var(--purple-dark); border-radius: 8px; }
+.alert-warning { background-color: #fff3cd; border-color: #ffeeba; color: #856404; border-radius: 8px; }
+
+/* ── Títulos de página ── */
+h4 { color: var(--purple-dark); font-weight: 700; }
+
+/* ── Badge ── */
+.badge.bg-warning { color: #333 !important; }
+
+/* ── Login / Registro ── */
+.card-auth {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(28, 2, 108, 0.15);
+}
+.card-auth .btn-primary { border-radius: 10px; padding: .6rem; font-size: 1rem; }
+.auth-title { color: var(--purple-main); font-weight: 800; font-size: 1.6rem; }
